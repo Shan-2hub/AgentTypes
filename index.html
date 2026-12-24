@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Types | Topic 7</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b30;--line:#263451;--muted:#9aabc8;--text:#eef3ff;--accent:#7c9cff;--good:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2b50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 22px 70px}.eyebrow{color:#9db4ff;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:12px 0}h2{margin:0 0 12px;font-size:20px}p{color:var(--muted)}.hero{max-width:760px;margin-bottom:28px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:#c8d5f1;font-size:12px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(180deg,#17223a,#11192b);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0003}
+select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 13px;background:#0c1426;color:var(--text)}button{cursor:pointer}button.primary{background:var(--accent);color:#071126;border-color:transparent;font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:430px}.cell{aspect-ratio:1;border-radius:9px;border:1px solid #31405e;background:#101a2e;display:grid;place-items:center;font-size:23px;position:relative}.cell small{position:absolute;bottom:3px;right:5px;font-size:9px;color:#93a6c8}.cell.agent{background:#263d72;border-color:#89a7ff}.cell.key{background:#4a3a19}.cell.door{background:#45252d}.cell.parcel{background:#164331}.cell.goal{background:#253d32}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.status{padding:12px;border-radius:12px;background:#0b1426;border:1px solid var(--line);color:#cbd8f4;min-height:52px}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.metric div{padding:12px;border-radius:12px;background:#0c1426;border:1px solid var(--line)}.metric strong{display:block;font-size:22px}.metric span{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.card{background:#121b2e;border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{font-size:15px;margin:0 0 6px}.card p{font-size:13px;margin:0}.foot{margin-top:22px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:440px){.cards{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<section class="hero"><div class="eyebrow">AI agents · Topic 7</div><h1>Four agent architectures.<br>One shared world.</h1><p>Explore how reactive, goal-based, autonomous, and multi-agent systems approach a delivery task with a key, a locked door, and a changing goal.</p><div class="chips"><span class="chip">Python project</span><span class="chip">Grid-world benchmark</span><span class="chip">Fault recovery</span><span class="chip">Multi-agent messaging</span></div></section>
+<div class="layout">
+<section class="panel"><h2>Interactive grid-world demo</h2><p>Select an architecture and run its illustrative policy through the shared task.</p>
+<div class="controls"><select id="agent"><option value="reactive">Reactive</option><option value="goal">Goal-based</option><option value="auto">Autonomous</option><option value="multi">Multi-agent</option></select><button class="primary" id="run">Run agent</button><button id="reset">Reset</button></div>
+<div class="grid" id="grid" aria-label="5 by 5 grid"></div><div class="legend"><span>🤖 Agent</span><span>🗝️ Key</span><span>🚪 Locked door</span><span>📦 Parcel</span><span>🏁 Goal</span></div>
+<div class="metric"><div><strong id="steps">0</strong><span>STEPS</span></div><div><strong id="replans">0</strong><span>REPLANS</span></div><div><strong id="result">Ready</strong><span>STATUS</span></div></div>
+</section>
+<section class="panel"><h2>Execution log</h2><p id="explain">Choose an agent and run the demonstration. This browser demo is a visual companion to the Python implementations.</p><div class="status" id="log" aria-live="polite">Waiting to start…</div><div class="foot">The browser simulation is an illustrative frontend demo. The benchmark and automated tests are run by the Python project in the repository.</div></section>
+</div>
+<section class="cards">
+<div class="card"><h3>01 · Reactive</h3><p>Responds to the current percept with a local action. It has no complete long-term plan.</p></div>
+<div class="card"><h3>02 · Goal-based</h3><p>Plans a sequence of actions to reach an explicit goal and executes that plan.</p></div>
+<div class="card"><h3>03 · Autonomous</h3><p>Monitors progress, evaluates failures or goal changes, and replans within a limit.</p></div>
+<div class="card"><h3>04 · Multi-agent</h3><p>Separates observation, planning, and execution into Scout, Planner, and Actor roles.</p></div>
+</section>
+<section class="panel" style="margin-top:18px"><h2>Project evidence</h2><p>Local validation reported 6/6 automated tests passing and 120 benchmark runs across four architectures, three seeds, and ten repetitions. In the supplied scenarios, goal-based, autonomous, and multi-agent policies each recorded 100% success; the reactive baseline recorded 0%.</p><div class="controls"><a href="https://github.com/Shan-2hub/AgentTypes" style="color:#a9bdff">View source repository ↗</a></div></section>
+<div class="foot">Topic 7 · Agent Types: Reactive, Goal-Based, Autonomous, Multi-Agent</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let pos=[0,0],steps=0,replans=0,done=false,hasKey=false,hasParcel=false,door=[3,3],key=[1,4],parcel=[4,0],goal=[4,4];
+function draw(){const g=$('grid');g.innerHTML='';for(let y=0;y<5;y++)for(let x=0;x<5;x++){let e=document.createElement('div');e.className='cell';let icon='';if(x===pos[0]&&y===pos[1]){icon='🤖';e.classList.add('agent')}else if(x===key[0]&&y===key[1]&&!hasKey) {icon='🗝️';e.classList.add('key')}else if(x===door[0]&&y===door[1]){icon='🚪';e.classList.add('door')}else if(x===parcel[0]&&y===parcel[1]&&!hasParcel){icon='📦';e.classList.add('parcel')}else if(x===goal[0]&&y===goal[1]){icon='🏁';e.classList.add('goal')}e.textContent=icon;g.appendChild(e)}$('steps').textContent=steps;$('replans').textContent=replans;$('result').textContent=done?'Delivered':'Running'}
+function reset(){pos=[0,0];steps=0;replans=0;done=false;hasKey=false;hasParcel=false;$('result').textContent='Ready';$('log').textContent='Waiting to start…';$('explain').textContent='Choose an agent and run the demonstration.';draw()}
+function moveTo(target){while(pos[0]!==target[0]){pos[0]+=Math.sign(target[0]-pos[0]);steps++}while(pos[1]!==target[1]){pos[1]+=Math.sign(target[1]-pos[1]);steps++}}
+function run(){reset();let type=$('agent').value;let messages=[];if(type==='reactive'){moveTo(key);hasKey=true;messages.push('Reactive policy collects the key from its current percept.');moveTo(door);messages.push('Reactive baseline reaches the locked-door boundary; it does not construct the full delivery plan.');$('result').textContent='Blocked';$('log').textContent=messages.join(' ');draw();return}
+if(type==='multi'){messages.push('Scout → Planner: environment observation shared.','Planner → Actor: delivery plan sent.');}
+moveTo(key);hasKey=true;messages.push('Collected red key.');moveTo(parcel);hasParcel=true;messages.push('Collected parcel.');if(type==='auto'){replans=1;messages.push('Goal changed during execution; autonomous agent critiques state and replans.');goal=[0,0]}moveTo(goal);steps++;done=true;messages.push(type==='multi'?'Actor completed delivery; result sent to Planner.':'Parcel delivered at goal.');$('explain').textContent=type==='multi'?'Scout, Planner, and Actor coordinate through explicit message handoffs.':type==='auto'?'The autonomous policy detects a goal change and performs one replan.': 'The goal-based policy plans the route before executing it.';$('log').textContent=messages.join(' ');draw()}
+$('run').addEventListener('click',run);$('reset').addEventListener('click',reset);reset();
+</script></body></html>
